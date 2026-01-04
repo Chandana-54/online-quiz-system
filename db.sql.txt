@@ -1,0 +1,28 @@
+CREATE DATABASE quiz_system;
+
+\c quiz_system;
+
+CREATE TABLE questions (
+    id SERIAL PRIMARY KEY,
+    question TEXT NOT NULL,
+    option_a TEXT,
+    option_b TEXT,
+    option_c TEXT,
+    option_d TEXT,
+    correct_option CHAR(1),
+    topic TEXT
+);
+
+CREATE TABLE results (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50),
+    score INT,
+    total_questions INT,
+    accuracy FLOAT
+);
+
+INSERT INTO questions (question, option_a, option_b, option_c, option_d, correct_option, topic)
+VALUES
+('What is Python?', 'Snake', 'Programming Language', 'Game', 'Movie', 'B', 'Basics'),
+('Which keyword is used to define a function?', 'func', 'define', 'def', 'function', 'C', 'Functions'),
+('Which library is used for data analysis?', 'NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'B', 'Data');

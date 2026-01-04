@@ -1,0 +1,29 @@
+import psycopg2
+import random
+
+conn = psycopg2.connect(
+    database="quiz_system",
+    user="postgres",
+    password="your_password",
+    host="localhost",
+    port="5432"
+)
+
+cursor = conn.cursor()
+
+username = input("Enter your name: ")
+num_questions = int(input("Enter number of questions: "))
+
+cursor.execute("SELECT * FROM questions ORDER BY RANDOM() LIMIT %s", (num_questions,))
+questions = cursor.fetchall()
+
+score = 0
+
+for q in questions:
+    print("\n", q[1])
+    print("A.", q[2])
+    print("B.", q[3])
+    print("C.", q[4])
+    print("D.", q[5])
+
+    answer = input("Your answer (A/B/C/D): ").upper()
